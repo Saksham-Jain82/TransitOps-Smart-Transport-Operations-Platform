@@ -1,0 +1,427 @@
+<!DOCTYPE html><html lang="en"><head>
+<title>Maintenance &amp; Expense Log - TransitOps</title>
+
+
+
+
+
+
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "inverse-surface": "#303032",
+                        "tertiary": "#000000",
+                        "surface": "#fcf8fa",
+                        "surface-container": "#f0edef",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container-high": "#eae7e9",
+                        "tertiary-container": "#0b1c30",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#fcf8fa",
+                        "on-secondary-container": "#fefcff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "background": "#fcf8fa",
+                        "primary-container": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1b1b1d",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-variant": "#e4e2e4",
+                        "on-primary-fixed": "#131b2e",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-tint": "#565e74",
+                        "secondary-container": "#316bf3",
+                        "surface-container-highest": "#e4e2e4",
+                        "primary-fixed": "#dae2fd",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-dim": "#dcd9db",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#75859d",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-container": "#7c839b",
+                        "primary": "#000000",
+                        "on-surface-variant": "#45464d",
+                        "tertiary-fixed": "#d3e4fe",
+                        "outline": "#76777d",
+                        "inverse-on-surface": "#f3f0f2",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-surface": "#1b1b1d",
+                        "secondary": "#0051d5",
+                        "surface-container-low": "#f6f3f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar_width": "260px",
+                        "margin_mobile": "16px",
+                        "margin_desktop": "24px",
+                        "gutter": "16px",
+                        "stack_default": "12px",
+                        "stack_compact": "4px",
+                        "container_max_width": "1440px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-mono": ["13px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav id="mainSidebar" class="flex flex-col h-screen w-[260px] fixed left-0 top-0 z-40 bg-surface-container-lowest border-r border-outline-variant">
+<div class="px-6 py-8">
+<div class="flex items-center gap-3 mb-10">
+<div class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<div>
+<h1 class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md">TransitOps</h1>
+<p class="text-label-md font-label-md text-on-surface-variant">Fleet Management</p>
+</div>
+</div>
+<div class="space-y-1">
+<!-- Dashboard (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="index.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                    Dashboard
+                </a>
+<!-- Vehicle Registry -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="registry.html">
+<span class="material-symbols-outlined">directions_car</span>
+                    Vehicle Registry
+                </a>
+<!-- Driver Management -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="driver.html">
+<span class="material-symbols-outlined">person</span>
+                    Driver Management
+                </a>
+<!-- Trip Dispatch -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="dispatch.html">
+<span class="material-symbols-outlined">route</span>
+                    Trip Dispatch
+                </a>
+<!-- Maintenance Log -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="maintenance.html">
+<span class="material-symbols-outlined">build</span>
+                    Maintenance Log
+                </a>
+<!-- Expenses -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="expense.html">
+<span class="material-symbols-outlined">payments</span>
+                    Expenses
+                </a>
+<!-- Reports -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="reports.html">
+<span class="material-symbols-outlined">analytics</span>
+                    Reports
+                </a>
+</div>
+</div>
+<div class="mt-auto px-6 py-6 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="auth.html">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="mailto:support@transitops.com">
+<span class="material-symbols-outlined">help</span>
+                Support
+            </a>
+</div>
+</nav>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+    const links = document.querySelectorAll('#mainSidebar a');
+    links.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === currentPath || (href === '#' && currentPath === '')) {
+            link.className = "flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold scale-95 transition-all duration-150 text-label-md font-label-md";
+        }
+        if(href === '#') {
+            link.onclick = (e) => { e.preventDefault(); alert('This module is under construction.'); };
+        }
+    });
+});
+</script>
+
+
+
+
+
+<!-- Main Content Area -->
+<main class="flex-1 w-full ml-[260px] max-w-[calc(100%-260px)] min-h-screen bg-surface-container-low flex flex-col">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 px-margin_desktop w-full docked full-width top-0 sticky bg-surface border-b border-outline-variant z-30">
+<div class="flex items-center gap-4">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-1.5 h-9 bg-surface-container-lowest border border-outline-variant rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-body-md text-on-surface" placeholder="Search vehicles, logs..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div onclick="window.location.href='auth.html'" class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container cursor-pointer overflow-hidden border border-outline-variant">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A small, professional headshot of a logistics manager in a modern light-filled office. Corporate lighting, sharp focus, minimal background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoW1oCPA0P2nNk8fC9nUCdblV0s8N9whRwsHfnBuRXGS9xS3AMwDBHz2y97YCNAVVmceSSYrFQugMbQ7YaletL1W-Kn3CWj2m7W8lJt-Nz4lKWFmj4-1ctOlONUO2YpCtCK7rMO63XhtLYwcGX5PLviUKhVCvJPfYPhiL0eyhvkDd5xW9VrQrn5pTDe9wkJRfU4giB8wSfCY028OAy-kf5Dqb19eJQoB14-aMGVvEnVe_38CNXzMLfqw">
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 p-margin_desktop max-w-container_max_width mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left/Top: Form Panel -->
+<div class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-lg flex flex-col sticky top-20">
+<div class="bg-surface-container-low px-4 py-3 border-b border-outline-variant rounded-t-lg flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm font-semibold text-on-surface">New Log Entry</h2>
+<span class="material-symbols-outlined text-on-surface-variant">add_box</span>
+</div>
+<form class="p-4 flex flex-col gap-stack_default">
+<div class="flex flex-col gap-stack_compact">
+<label class="text-label-md font-label-md text-on-surface-variant">Log Type</label>
+<div class="flex gap-2">
+<label class="flex-1 flex items-center justify-center gap-2 p-2 border border-outline-variant rounded cursor-pointer hover:bg-surface-container-low transition-colors has-[:checked]:border-secondary has-[:checked]:bg-secondary-container/10 has-[:checked]:text-secondary">
+<input checked="" class="hidden" name="log_type" type="radio" value="maintenance">
+<span class="material-symbols-outlined text-[18px]">build</span>
+<span class="text-body-sm">Maintenance</span>
+</label>
+<label class="flex-1 flex items-center justify-center gap-2 p-2 border border-outline-variant rounded cursor-pointer hover:bg-surface-container-low transition-colors has-[:checked]:border-secondary has-[:checked]:bg-secondary-container/10 has-[:checked]:text-secondary">
+<input class="hidden" name="log_type" type="radio" value="expense">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span class="text-body-sm">Expense</span>
+</label>
+</div>
+</div>
+<div class="flex flex-col gap-stack_compact">
+<label class="text-label-md font-label-md text-on-surface-variant" for="vehicle_select">Vehicle</label>
+<select class="w-full h-9 px-3 bg-surface-container-lowest border border-outline-variant rounded text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary" id="vehicle_select">
+<option>TRK-204 - Volvo VNL</option>
+<option>TRK-198 - Freightliner Cascadia</option>
+<option>VAN-045 - Ford Transit</option>
+<option>TRK-210 - Peterbilt 579</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="flex flex-col gap-stack_compact">
+<label class="text-label-md font-label-md text-on-surface-variant" for="date_input">Date</label>
+<input class="w-full h-9 px-3 bg-surface-container-lowest border border-outline-variant rounded text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary" id="date_input" type="date" value="2023-10-25">
+</div>
+<div class="flex flex-col gap-stack_compact">
+<label class="text-label-md font-label-md text-on-surface-variant" for="cost_input">Cost (USD)</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">$</span>
+<input class="w-full h-9 pl-7 pr-3 bg-surface-container-lowest border border-outline-variant rounded text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary" id="cost_input" placeholder="0.00" type="number">
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-stack_compact">
+<label class="text-label-md font-label-md text-on-surface-variant" for="category_select">Category</label>
+<select class="w-full h-9 px-3 bg-surface-container-lowest border border-outline-variant rounded text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary" id="category_select">
+<option>Routine Service</option>
+<option>Repair (Engine)</option>
+<option>Repair (Tires)</option>
+<option>Fuel</option>
+<option>Tolls</option>
+<option>Other</option>
+</select>
+</div>
+<div class="flex flex-col gap-stack_compact">
+<label class="text-label-md font-label-md text-on-surface-variant" for="desc_input">Description</label>
+<textarea class="w-full p-3 bg-surface-container-lowest border border-outline-variant rounded text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary resize-none" id="desc_input" placeholder="Provide details..." rows="3"></textarea>
+</div>
+<div class="flex flex-col gap-stack_compact mt-2">
+<label class="text-label-md font-label-md text-on-surface-variant">Attachments (Optional)</label>
+<div class="border border-dashed border-outline-variant rounded p-4 flex flex-col items-center justify-center bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant mb-1">cloud_upload</span>
+<span class="text-body-sm text-on-surface-variant">Upload receipt or invoice</span>
+</div>
+</div>
+<div class="mt-4 flex gap-3">
+<button class="flex-1 h-9 flex items-center justify-center border border-outline rounded text-primary font-label-md hover:bg-surface-container-low transition-colors" type="button">Clear</button>
+<button class="flex-1 h-9 flex items-center justify-center bg-secondary text-on-secondary rounded font-label-md hover:bg-secondary/90 transition-colors" type="submit">Save Entry</button>
+</div>
+</form>
+</div>
+<!-- Right/Main: Data Log Table -->
+<div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-lg flex flex-col h-full overflow-hidden">
+<div class="bg-surface-container-low px-4 py-3 border-b border-outline-variant flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm font-semibold text-on-surface">Recent Logs</h2>
+<div class="flex gap-2">
+<button class="flex items-center gap-1 px-3 py-1 border border-outline-variant rounded text-body-sm font-label-md hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-1 px-3 py-1 border border-outline-variant rounded text-body-sm font-label-md hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[16px]">download</span>
+                            Export
+                        </button>
+</div>
+</div>
+<div class="flex-1 overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-highest text-label-md font-label-md text-on-surface-variant uppercase tracking-wider sticky top-0 z-10 border-b border-outline-variant">
+<tr>
+<th class="px-4 py-3 border-b border-outline-variant font-semibold">Date</th>
+<th class="px-4 py-3 border-b border-outline-variant font-semibold">Vehicle</th>
+<th class="px-4 py-3 border-b border-outline-variant font-semibold">Type</th>
+<th class="px-4 py-3 border-b border-outline-variant font-semibold">Description</th>
+<th class="px-4 py-3 border-b border-outline-variant text-right font-semibold">Cost</th>
+<th class="px-4 py-3 border-b border-outline-variant w-10"></th>
+</tr>
+</thead>
+<tbody class="text-body-sm font-body-md text-on-surface divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-4 py-3 whitespace-nowrap">Oct 24, 2023</td>
+<td class="px-4 py-3 whitespace-nowrap font-data-mono font-data-mono">TRK-204</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/10 text-secondary border border-secondary/20 font-label-md text-[10px] uppercase">
+<span class="material-symbols-outlined text-[12px]">build</span> Maintenance
+                                    </span>
+</td>
+<td class="px-4 py-3 max-w-[200px] truncate">10k Mile Routine Service &amp; Oil Change</td>
+<td class="px-4 py-3 whitespace-nowrap text-right font-data-mono font-data-mono">$450.00</td>
+<td class="px-4 py-3 whitespace-nowrap text-right">
+<button class="text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-4 py-3 whitespace-nowrap">Oct 23, 2023</td>
+<td class="px-4 py-3 whitespace-nowrap font-data-mono font-data-mono">VAN-045</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-tint/10 text-surface-tint border border-surface-tint/20 font-label-md text-[10px] uppercase">
+<span class="material-symbols-outlined text-[12px]">local_gas_station</span> Fuel
+                                    </span>
+</td>
+<td class="px-4 py-3 max-w-[200px] truncate">Diesel Refuel - Station #442</td>
+<td class="px-4 py-3 whitespace-nowrap text-right font-data-mono font-data-mono">$125.50</td>
+<td class="px-4 py-3 whitespace-nowrap text-right">
+<button class="text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-4 py-3 whitespace-nowrap">Oct 21, 2023</td>
+<td class="px-4 py-3 whitespace-nowrap font-data-mono font-data-mono">TRK-198</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error/10 text-error border border-error/20 font-label-md text-[10px] uppercase">
+<span class="material-symbols-outlined text-[12px]">warning</span> Repair
+                                    </span>
+</td>
+<td class="px-4 py-3 max-w-[200px] truncate">Replaced blown front-left tire on I-95</td>
+<td class="px-4 py-3 whitespace-nowrap text-right font-data-mono font-data-mono font-semibold text-error">$850.00</td>
+<td class="px-4 py-3 whitespace-nowrap text-right">
+<button class="text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-4 py-3 whitespace-nowrap">Oct 20, 2023</td>
+<td class="px-4 py-3 whitespace-nowrap font-data-mono font-data-mono">TRK-210</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-tint/10 text-surface-tint border border-surface-tint/20 font-label-md text-[10px] uppercase">
+<span class="material-symbols-outlined text-[12px]">toll</span> Toll
+                                    </span>
+</td>
+<td class="px-4 py-3 max-w-[200px] truncate">NJ Turnpike Toll Fees</td>
+<td class="px-4 py-3 whitespace-nowrap text-right font-data-mono font-data-mono">$45.00</td>
+<td class="px-4 py-3 whitespace-nowrap text-right">
+<button class="text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-4 py-3 whitespace-nowrap">Oct 18, 2023</td>
+<td class="px-4 py-3 whitespace-nowrap font-data-mono font-data-mono">TRK-204</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-tint/10 text-surface-tint border border-surface-tint/20 font-label-md text-[10px] uppercase">
+<span class="material-symbols-outlined text-[12px]">local_gas_station</span> Fuel
+                                    </span>
+</td>
+<td class="px-4 py-3 max-w-[200px] truncate">Diesel Refuel - Station #102</td>
+<td class="px-4 py-3 whitespace-nowrap text-right font-data-mono font-data-mono">$310.20</td>
+<td class="px-4 py-3 whitespace-nowrap text-right">
+<button class="text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-4 py-3 whitespace-nowrap">Oct 15, 2023</td>
+<td class="px-4 py-3 whitespace-nowrap font-data-mono font-data-mono">VAN-045</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/10 text-secondary border border-secondary/20 font-label-md text-[10px] uppercase">
+<span class="material-symbols-outlined text-[12px]">build</span> Maintenance
+                                    </span>
+</td>
+<td class="px-4 py-3 max-w-[200px] truncate">Brake pad replacement</td>
+<td class="px-4 py-3 whitespace-nowrap text-right font-data-mono font-data-mono">$280.00</td>
+<td class="px-4 py-3 whitespace-nowrap text-right">
+<button class="text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-4 py-3 border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between text-body-sm text-on-surface-variant mt-auto">
+<span>Showing 1 to 6 of 142 entries</span>
+<div class="flex gap-1">
+<button class="px-2 py-1 border border-outline-variant rounded hover:bg-surface-container-low disabled:opacity-50" disabled="">Prev</button>
+<button class="px-2 py-1 border border-outline-variant rounded bg-secondary-container text-on-secondary-container">1</button>
+<button class="px-2 py-1 border border-outline-variant rounded hover:bg-surface-container-low">2</button>
+<button class="px-2 py-1 border border-outline-variant rounded hover:bg-surface-container-low">3</button>
+<button class="px-2 py-1 border border-outline-variant rounded hover:bg-surface-container-low">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

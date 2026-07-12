@@ -1,0 +1,387 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<title>Vehicle Registry - TransitOps</title>
+
+
+
+
+
+
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "inverse-surface": "#303032",
+                        "tertiary": "#000000",
+                        "surface": "#fcf8fa",
+                        "surface-container": "#f0edef",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container-high": "#eae7e9",
+                        "tertiary-container": "#0b1c30",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#fcf8fa",
+                        "on-secondary-container": "#fefcff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "background": "#fcf8fa",
+                        "primary-container": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1b1b1d",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-variant": "#e4e2e4",
+                        "on-primary-fixed": "#131b2e",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-tint": "#565e74",
+                        "secondary-container": "#316bf3",
+                        "surface-container-highest": "#e4e2e4",
+                        "primary-fixed": "#dae2fd",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-dim": "#dcd9db",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#75859d",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-container": "#7c839b",
+                        "primary": "#000000",
+                        "on-surface-variant": "#45464d",
+                        "tertiary-fixed": "#d3e4fe",
+                        "outline": "#76777d",
+                        "inverse-on-surface": "#f3f0f2",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-surface": "#1b1b1d",
+                        "secondary": "#0051d5",
+                        "surface-container-low": "#f6f3f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar_width": "260px",
+                        "margin_mobile": "16px",
+                        "margin_desktop": "24px",
+                        "gutter": "16px",
+                        "stack_default": "12px",
+                        "stack_compact": "4px",
+                        "container_max_width": "1440px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-mono": ["13px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar -->
+<nav id="mainSidebar" class="flex flex-col h-screen w-[260px] fixed left-0 top-0 z-40 bg-surface-container-lowest border-r border-outline-variant">
+<div class="px-6 py-8">
+<div class="flex items-center gap-3 mb-10">
+<div class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<div>
+<h1 class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md">TransitOps</h1>
+<p class="text-label-md font-label-md text-on-surface-variant">Fleet Management</p>
+</div>
+</div>
+<div class="space-y-1">
+<!-- Dashboard (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="index.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                    Dashboard
+                </a>
+<!-- Vehicle Registry -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="registry.html">
+<span class="material-symbols-outlined">directions_car</span>
+                    Vehicle Registry
+                </a>
+<!-- Driver Management -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="driver.html">
+<span class="material-symbols-outlined">person</span>
+                    Driver Management
+                </a>
+<!-- Trip Dispatch -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="dispatch.html">
+<span class="material-symbols-outlined">route</span>
+                    Trip Dispatch
+                </a>
+<!-- Maintenance Log -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="maintenance.html">
+<span class="material-symbols-outlined">build</span>
+                    Maintenance Log
+                </a>
+<!-- Expenses -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="expense.html">
+<span class="material-symbols-outlined">payments</span>
+                    Expenses
+                </a>
+<!-- Reports -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="reports.html">
+<span class="material-symbols-outlined">analytics</span>
+                    Reports
+                </a>
+</div>
+</div>
+<div class="mt-auto px-6 py-6 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="auth.html">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg text-label-md font-label-md" href="mailto:support@transitops.com">
+<span class="material-symbols-outlined">help</span>
+                Support
+            </a>
+</div>
+</nav>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+    const links = document.querySelectorAll('#mainSidebar a');
+    links.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === currentPath || (href === '#' && currentPath === '')) {
+            link.className = "flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold scale-95 transition-all duration-150 text-label-md font-label-md";
+        }
+        if(href === '#') {
+            link.onclick = (e) => { e.preventDefault(); alert('This module is under construction.'); };
+        }
+    });
+});
+</script>
+
+
+
+
+
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 px-margin_desktop w-full ml-[260px] max-w-[calc(100%-260px)] bg-surface border-b border-outline-variant sticky top-0 z-30">
+<div class="flex items-center w-96 relative">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm font-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary outline-none placeholder:text-on-surface-variant" placeholder="Search registry..." type="text">
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-1 rounded-full border border-outline-variant hover:border-secondary transition-colors">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A small circular avatar of a professional fleet manager in a modern office, wearing a headset. Neutral corporate lighting, realistic, 100 words." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3EOSIQA64_VHKFQf43UFVjBeNwM2Z4RwuNjozrxqpovo_SAp-cWBfMum_M3EKvvjH-8Iq6D8yDyqi6WTpI-WNxvJk7m7lIkiWaYSlY4uS78OYh05wqT4IpwXTPlQq88DHGk15K3gKxhj57xQfBPm0FCHG5i9inmkD-f4LmsbBBqEsUJYDknZ01-ZviGGqueSw2VIHnV2s38x8B63whfBqSKFU_lTtbP-4jMNn0wNz9UcSXuu9BsFnaQ">
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[260px] p-margin_desktop max-w-container_max_width">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-background mb-1">Vehicle Registry</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Manage and track your active fleet inventory.</p>
+</div>
+<button class="h-9 px-4 bg-secondary text-on-secondary rounded flex items-center gap-2 text-label-md font-label-md hover:bg-on-secondary-fixed-variant transition-colors" onclick="document.getElementById('drawer').classList.toggle('translate-x-full')">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Add New
+            </button>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col h-[calc(100vh-220px)]">
+<!-- Table Header Toolbar -->
+<div class="px-4 py-3 bg-[#F1F5F9] border-b border-outline-variant flex items-center justify-between">
+<div class="flex gap-2">
+<button class="px-3 py-1.5 border border-outline-variant rounded bg-surface-container-lowest text-label-md font-label-md text-on-surface flex items-center gap-1 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[16px]">filter_list</span> Filter
+                    </button>
+<button class="px-3 py-1.5 border border-outline-variant rounded bg-surface-container-lowest text-label-md font-label-md text-on-surface flex items-center gap-1 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[16px]">swap_vert</span> Sort
+                    </button>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-[#10B981]"></span> Available
+                    </div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-[#3B82F6]"></span> On Trip
+                    </div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span> In Shop
+                    </div>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-auto flex-1">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead class="sticky top-0 bg-surface-container-lowest z-10 border-b border-outline-variant">
+<tr>
+<th class="px-4 py-3 text-label-md font-label-md text-on-surface-variant font-semibold">Reg Number</th>
+<th class="px-4 py-3 text-label-md font-label-md text-on-surface-variant font-semibold">Model</th>
+<th class="px-4 py-3 text-label-md font-label-md text-on-surface-variant font-semibold">Type</th>
+<th class="px-4 py-3 text-label-md font-label-md text-on-surface-variant font-semibold text-right">Capacity (kg)</th>
+<th class="px-4 py-3 text-label-md font-label-md text-on-surface-variant font-semibold text-right">Odometer (km)</th>
+<th class="px-4 py-3 text-label-md font-label-md text-on-surface-variant font-semibold">Status</th>
+<th class="px-4 py-3 w-10"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant bg-surface-container-lowest">
+<!-- Row 1 -->
+<tr class="h-10 hover:bg-surface-container-low transition-colors group">
+<td class="px-4 text-data-mono font-data-mono text-on-surface">TX-2023-A</td>
+<td class="px-4 text-body-sm font-body-sm text-on-surface">Volvo FH16</td>
+<td class="px-4 text-body-sm font-body-sm text-on-surface-variant">Heavy Duty</td>
+<td class="px-4 text-data-mono font-data-mono text-on-surface text-right">24,000</td>
+<td class="px-4 text-data-mono font-data-mono text-on-surface text-right">142,500</td>
+<td class="px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#10B981]/10 text-[#059669]">Available</span>
+</td>
+<td class="px-4 text-right">
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="h-10 bg-[#F8FAFC] hover:bg-surface-container-low transition-colors group">
+<td class="px-4 text-data-mono font-data-mono text-on-surface">TX-2021-B</td>
+<td class="px-4 text-body-sm font-body-sm text-on-surface">Freightliner Cascadia</td>
+<td class="px-4 text-body-sm font-body-sm text-on-surface-variant">Heavy Duty</td>
+<td class="px-4 text-data-mono font-data-mono text-on-surface text-right">22,500</td>
+<td class="px-4 text-data-mono font-data-mono text-on-surface text-right">310,200</td>
+<td class="px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#3B82F6]/10 text-[#2563EB]">On Trip</span>
+</td>
+<td class="px-4 text-right">
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="h-10 hover:bg-surface-container-low transition-colors group">
+<td class="px-4 text-data-mono font-data-mono text-on-surface">TX-2019-C</td>
+<td class="px-4 text-body-sm font-body-sm text-on-surface">Mercedes Sprinter</td>
+<td class="px-4 text-body-sm font-body-sm text-on-surface-variant">Light Commercial</td>
+<td class="px-4 text-data-mono font-data-mono text-on-surface text-right">3,500</td>
+<td class="px-4 text-data-mono font-data-mono text-on-surface text-right">85,000</td>
+<td class="px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#F59E0B]/10 text-[#D97706]">In Shop</span>
+</td>
+<td class="px-4 text-right">
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="h-10 bg-[#F8FAFC] hover:bg-surface-container-low transition-colors group">
+<td class="px-4 text-data-mono font-data-mono text-outline">TX-2015-D</td>
+<td class="px-4 text-body-sm font-body-sm text-outline">Peterbilt 579</td>
+<td class="px-4 text-body-sm font-body-sm text-outline">Heavy Duty</td>
+<td class="px-4 text-data-mono font-data-mono text-outline text-right">24,000</td>
+<td class="px-4 text-data-mono font-data-mono text-outline text-right">850,000</td>
+<td class="px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-variant text-on-surface-variant">Retired</span>
+</td>
+<td class="px-4 text-right">
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="h-10 hover:bg-surface-container-low transition-colors group">
+<td class="px-4 text-data-mono font-data-mono text-on-surface">TX-2024-E</td>
+<td class="px-4 text-body-sm font-body-sm text-on-surface">Ford Transit</td>
+<td class="px-4 text-body-sm font-body-sm text-on-surface-variant">Cargo Van</td>
+<td class="px-4 text-data-mono font-data-mono text-on-surface text-right">1,800</td>
+<td class="px-4 text-data-mono font-data-mono text-on-surface text-right">12,400</td>
+<td class="px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#10B981]/10 text-[#059669]">Available</span>
+</td>
+<td class="px-4 text-right">
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-4 py-2 border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Showing 1 to 5 of 142 entries</span>
+<div class="flex gap-1">
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container-low disabled:opacity-50" disabled=""><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+</main>
+<!-- Side Drawer (Hidden by default) -->
+<div class="fixed inset-y-0 right-0 w-[400px] bg-surface-container-lowest border-l border-outline-variant shadow-2xl transform translate-x-full transition-transform duration-300 z-50 flex flex-col" id="drawer">
+<div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between bg-[#F1F5F9]">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Add New Vehicle</h3>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="document.getElementById('drawer').classList.add('translate-x-full')"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="p-6 flex-1 overflow-y-auto flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-label-md text-on-surface">Registration Number</label>
+<input class="h-9 px-3 border border-outline-variant rounded bg-surface text-body-sm font-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary outline-none" type="text">
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-label-md text-on-surface">Model</label>
+<input class="h-9 px-3 border border-outline-variant rounded bg-surface text-body-sm font-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary outline-none" type="text">
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-label-md text-on-surface">Vehicle Type</label>
+<select class="h-9 px-3 border border-outline-variant rounded bg-surface text-body-sm font-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">
+<option>Heavy Duty</option>
+<option>Light Commercial</option>
+<option>Cargo Van</option>
+</select>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col gap-2 flex-1">
+<label class="text-label-md font-label-md text-on-surface">Capacity (kg)</label>
+<input class="h-9 px-3 border border-outline-variant rounded bg-surface text-body-sm font-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary outline-none" type="number">
+</div>
+<div class="flex flex-col gap-2 flex-1">
+<label class="text-label-md font-label-md text-on-surface">Initial Odometer</label>
+<input class="h-9 px-3 border border-outline-variant rounded bg-surface text-body-sm font-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary outline-none" type="number">
+</div>
+</div>
+</div>
+<div class="p-6 border-t border-outline-variant bg-[#F1F5F9] flex justify-end gap-3">
+<button class="h-9 px-4 border border-outline-variant text-on-surface rounded text-label-md font-label-md hover:bg-surface-container-low transition-colors" onclick="document.getElementById('drawer').classList.add('translate-x-full')">Cancel</button>
+<button class="h-9 px-4 bg-secondary text-on-secondary rounded text-label-md font-label-md hover:bg-on-secondary-fixed-variant transition-colors">Save Vehicle</button>
+</div>
+</div>
+</body></html>

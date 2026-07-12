@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+<title>TransitOps - User Registration</title>
+
+
+
+
+
+
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "inverse-surface": "#303032",
+                        "tertiary": "#000000",
+                        "surface": "#fcf8fa",
+                        "surface-container": "#f0edef",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container-high": "#eae7e9",
+                        "tertiary-container": "#0b1c30",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#fcf8fa",
+                        "on-secondary-container": "#fefcff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "background": "#fcf8fa",
+                        "primary-container": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1b1b1d",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-variant": "#e4e2e4",
+                        "on-primary-fixed": "#131b2e",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-tint": "#565e74",
+                        "secondary-container": "#316bf3",
+                        "surface-container-highest": "#e4e2e4",
+                        "primary-fixed": "#dae2fd",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-dim": "#dcd9db",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#75859d",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-container": "#7c839b",
+                        "primary": "#000000",
+                        "on-surface-variant": "#45464d",
+                        "tertiary-fixed": "#d3e4fe",
+                        "outline": "#76777d",
+                        "inverse-on-surface": "#f3f0f2",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-surface": "#1b1b1d",
+                        "secondary": "#0051d5",
+                        "surface-container-low": "#f6f3f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar_width": "260px",
+                        "margin_mobile": "16px",
+                        "margin_desktop": "24px",
+                        "gutter": "16px",
+                        "stack_default": "12px",
+                        "stack_compact": "4px",
+                        "container_max_width": "1440px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-mono": ["13px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+
+</head>
+
+<body
+    class="bg-background text-on-background min-h-screen flex items-center justify-center font-body-md slate-grid p-margin_mobile md:p-margin_desktop">
+    <!-- Registration Container -->
+    <div class="w-full max-w-[480px] flex flex-col items-center">
+        <!-- Header / Logo Area -->
+        <div class="mb-8 text-center">
+            <div class="flex items-center justify-center gap-2 mb-2">
+                <span class="material-symbols-outlined text-secondary text-4xl"
+                    data-icon="local_shipping">local_shipping</span>
+                <h1 class="text-headline-md font-headline-md font-bold text-primary">TransitOps</h1>
+            </div>
+            <p class="text-label-md font-label-md text-on-surface-variant tracking-wide">FLEET MANAGEMENT ECOSYSTEM</p>
+        </div>
+        <!-- Registration Card -->
+        <main class="auth-card bg-surface-container-lowest rounded-lg w-full p-8 flex flex-col gap-6">
+            <div class="border-b border-outline-variant pb-4 mb-2">
+                <h2 class="text-headline-sm font-headline-sm text-on-surface">Create your account</h2>
+                <p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Provide your corporate credentials to
+                    access the terminal.</p>
+            </div>
+            <!-- Form -->
+            <form action="#" class="flex flex-col gap-5" method="POST" onsubmit="return false;">
+                <!-- Full Name Field -->
+                <div class="flex flex-col gap-stack_compact">
+                    <label class="text-label-md font-label-md text-on-surface-variant" for="fullname">Full Name</label>
+                    <div class="relative flex items-center group">
+                        <span class="material-symbols-outlined absolute left-3 text-outline text-[20px]"
+                            data-icon="person">person</span>
+                        <input
+                            class="w-full h-[40px] pl-10 pr-4 bg-surface border border-outline-variant rounded-lg text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all placeholder:text-outline-variant"
+                            id="fullname" name="fullname" placeholder="Johnathan Doe" type="text" />
+                    </div>
+                </div>
+                <!-- Corporate Email Field -->
+                <div class="flex flex-col gap-stack_compact">
+                    <label class="text-label-md font-label-md text-on-surface-variant" for="email">Corporate
+                        Email</label>
+                    <div class="relative flex items-center">
+                        <span class="material-symbols-outlined absolute left-3 text-outline text-[20px]"
+                            data-icon="mail">mail</span>
+                        <input
+                            class="w-full h-[40px] pl-10 pr-4 bg-surface border border-outline-variant rounded-lg text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all placeholder:text-outline-variant"
+                            id="email" name="email" placeholder="j.doe@transitops.com" type="email" />
+                    </div>
+                </div>
+                <!-- Row: Employee ID & Role -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-stack_compact">
+                        <label class="text-label-md font-label-md text-on-surface-variant" for="employee_id">Employee
+                            ID</label>
+                        <div class="relative flex items-center">
+                            <span class="material-symbols-outlined absolute left-3 text-outline text-[20px]"
+                                data-icon="badge">badge</span>
+                            <input
+                                class="w-full h-[40px] pl-10 pr-4 bg-surface border border-outline-variant rounded-lg text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all placeholder:text-outline-variant"
+                                id="employee_id" name="employee_id" placeholder="TR-0042" type="text" />
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-stack_compact">
+                        <label class="text-label-md font-label-md text-on-surface-variant" for="role">System
+                            Role</label>
+                        <div class="relative flex items-center">
+                            <span class="material-symbols-outlined absolute left-3 text-outline text-[20px]"
+                                data-icon="settings_accessibility">settings_accessibility</span>
+                            <select
+                                class="w-full h-[40px] pl-10 pr-4 bg-surface border border-outline-variant rounded-lg text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all appearance-none cursor-pointer"
+                                id="role" name="role">
+                                <option disabled="" selected="" value="">Select Role</option>
+                                <option value="fleet_manager">Fleet Manager</option>
+                                <option value="driver">Driver</option>
+                                <option value="safety_officer">Safety Officer</option>
+                                <option value="financial_analyst">Financial Analyst</option>
+                            </select>
+                            <span
+                                class="material-symbols-outlined absolute right-3 pointer-events-none text-outline text-[20px]"
+                                data-icon="expand_more">expand_more</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Password Field -->
+                <div class="flex flex-col gap-stack_compact">
+                    <label class="text-label-md font-label-md text-on-surface-variant" for="password">Password</label>
+                    <div class="relative flex items-center">
+                        <span class="material-symbols-outlined absolute left-3 text-outline text-[20px]"
+                            data-icon="lock">lock</span>
+                        <input
+                            class="w-full h-[40px] pl-10 pr-12 bg-surface border border-outline-variant rounded-lg text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all placeholder:text-outline-variant"
+                            id="password" name="password" placeholder="••••••••••••" type="password" />
+                        <button class="absolute right-3 text-outline hover:text-secondary transition-colors"
+                            onclick="togglePassword()" type="button">
+                            <span class="material-symbols-outlined text-[20px]" data-icon="visibility"
+                                id="pass-icon">visibility</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Terms & Conditions Checkbox -->
+                <div class="flex items-start gap-3 mt-2">
+                    <input class="mt-1 w-4 h-4 text-secondary border-outline-variant rounded focus:ring-secondary"
+                        id="terms" name="terms" type="checkbox" />
+                    <label class="text-body-sm font-body-sm text-on-surface-variant leading-tight" for="terms">
+                        I agree to the <a class="text-secondary font-bold hover:underline" href="mailto:legal@transitops.com">Terms of Service</a>
+                        and <a class="text-secondary font-bold hover:underline" href="mailto:privacy@transitops.com">Data Privacy Policy</a> for
+                        TransitOps personnel.
+                    </label>
+                </div>
+                <!-- Primary Action -->
+                <button
+                    class="w-full h-[44px] mt-2 bg-secondary text-on-secondary font-bold rounded-lg hover:bg-secondary-container hover:text-on-secondary-container active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                    type="submit">
+                    <span>Create Account</span>
+                    <span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+                </button>
+            </form>
+            <!-- Card Footer -->
+            <div class="text-center pt-2 flex flex-col gap-2">
+                <p class="text-body-sm font-body-sm text-on-surface-variant">
+                    Already have a corporate account?
+                    <a class="text-secondary font-bold hover:underline" href="auth.html">Sign In</a>
+                </p>
+            </div>
+        </main>
+        <!-- Footer Help -->
+        <footer
+            class="mt-8 flex flex-col items-center gap-4 text-center opacity-60 hover:opacity-100 transition-opacity">
+            <div class="flex gap-6">
+                <a class="text-body-sm font-body-sm flex items-center gap-1 hover:text-secondary" href="mailto:support@transitops.com">
+                    <span class="material-symbols-outlined text-[16px]" data-icon="help_outline">help_outline</span>
+                    System Support
+                </a>
+                <a class="text-body-sm font-body-sm flex items-center gap-1 hover:text-secondary" href="mailto:security@transitops.com">
+                    <span class="material-symbols-outlined text-[16px]" data-icon="verified_user">verified_user</span>
+                    Security Protocol
+                </a>
+            </div>
+            <p class="text-[10px] font-data-mono uppercase tracking-widest text-on-surface-variant">
+                © 2024 TransitOps Fleet Management Systems. Version 4.2.1-PRO
+            </p>
+        </footer>
+    </div>
+    <!-- Micro-interactions Script -->
+    <script>
+        function togglePassword() {
+            const passInput = document.getElementById('password');
+            const passIcon = document.getElementById('pass-icon');
+
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                passIcon.textContent = 'visibility_off';
+            } else {
+                passInput.type = 'password';
+                passIcon.textContent = 'visibility';
+            }
+        }
+
+        // Add subtle animation on input focus
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.classList.add('transition-transform');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+        // Form Validation and Routing
+        const form = document.querySelector('form');
+        const submitBtn = document.querySelector('button[type="submit"]');
+
+        // Disable by default
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+        function checkFormValidity() {
+            const fullname = document.getElementById('fullname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const employee_id = document.getElementById('employee_id').value.trim();
+            const role = document.getElementById('role').value;
+            const password = document.getElementById('password').value.trim();
+            const terms = document.getElementById('terms').checked;
+
+            const isValid = fullname !== '' && email.includes('@') && employee_id !== '' && role !== '' && password.length >= 6 && terms;
+
+            if (isValid) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener('input', checkFormValidity);
+            input.addEventListener('change', checkFormValidity);
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!submitBtn.disabled) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

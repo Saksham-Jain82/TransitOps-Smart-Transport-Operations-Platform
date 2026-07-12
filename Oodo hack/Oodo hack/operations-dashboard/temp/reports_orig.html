@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TransitOps | Analytics & Reports</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#f0edef",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1b1b1d",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-secondary-container": "#fefcff",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-tint": "#565e74",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface": "#fcf8fa",
+                        "secondary": "#0051d5",
+                        "primary-fixed": "#dae2fd",
+                        "surface-bright": "#fcf8fa",
+                        "on-tertiary-container": "#75859d",
+                        "surface-container-high": "#eae7e9",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dcd9db",
+                        "secondary-container": "#316bf3",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#131b2e",
+                        "inverse-surface": "#303032",
+                        "inverse-on-surface": "#f3f0f2",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#76777d",
+                        "surface-container-low": "#f6f3f5",
+                        "primary-container": "#131b2e",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-variant": "#e4e2e4",
+                        "tertiary-container": "#0b1c30",
+                        "on-primary-container": "#7c839b",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "on-surface-variant": "#45464d",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-background": "#1b1b1d",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-container-highest": "#e4e2e4",
+                        "primary": "#000000",
+                        "background": "#fcf8fa",
+                        "secondary-fixed": "#dbe1ff",
+                        "outline-variant": "#c6c6cd",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "tertiary": "#000000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack_compact": "4px",
+                        "gutter": "16px",
+                        "margin_mobile": "16px",
+                        "sidebar_width": "260px",
+                        "margin_desktop": "24px",
+                        "container_max_width": "1440px",
+                        "stack_default": "12px"
+                    },
+                    "fontFamily": {
+                        "data-mono": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "data-mono": ["13px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["18px", {"lineHeight": "26px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e4e2e4; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c6c6cd; }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased">
+<!-- Fixed SideNavBar -->
+<aside class="fixed h-full w-[260px] left-0 top-0 z-40 bg-surface-container-lowest border-r border-outline-variant flex flex-col">
+<div class="p-6">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">TransitOps</h1>
+<p class="text-label-md font-label-md text-on-surface-variant opacity-70">Fleet Management</p>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="text-label-md font-label-md">Vehicle Registry</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md font-label-md">Driver Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">route</span>
+<span class="text-label-md font-label-md">Trip Dispatch</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="text-label-md font-label-md">Maintenance Log</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-label-md font-label-md">Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+</nav>
+<div class="p-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-label-md font-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Content Wrapper -->
+<main class="ml-[260px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline-variant flex justify-between items-center px-6">
+<div class="flex items-center bg-surface-container-low border border-outline-variant rounded-full px-4 py-1.5 w-96">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full placeholder:text-on-surface-variant/50" placeholder="Search analytics, logs, or drivers..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-bold text-label-md">
+                    JD
+                </div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<div class="p-6 max-w-[1440px] mx-auto w-full space-y-8">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-primary">Analytics & Reports</h2>
+<p class="text-body-md text-on-surface-variant">Real-time operational overview and performance trends.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg hover:bg-surface-container-high transition-colors text-label-md">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                        Last 30 Days
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-secondary text-white rounded-lg hover:opacity-90 transition-opacity text-label-md">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        New Report
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Performance Trend Chart (Big Card) -->
+<div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-sm font-headline-sm">Fleet Utilization Trend</h3>
+<div class="flex items-center gap-2">
+<span class="flex items-center gap-1 text-label-md text-secondary"><span class="w-3 h-3 bg-secondary rounded-full"></span>Active</span>
+<span class="flex items-center gap-1 text-label-md text-on-surface-variant/50 ml-4"><span class="w-3 h-3 bg-outline-variant rounded-full"></span>Maintenance</span>
+</div>
+</div>
+<!-- Chart Placeholder -->
+<div class="h-64 flex items-end justify-between gap-2 px-2 relative">
+<!-- Background Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between py-2 pointer-events-none">
+<div class="border-b border-outline-variant/30 w-full"></div>
+<div class="border-b border-outline-variant/30 w-full"></div>
+<div class="border-b border-outline-variant/30 w-full"></div>
+<div class="border-b border-outline-variant/30 w-full"></div>
+</div>
+<!-- Bars -->
+<div class="w-full bg-secondary-fixed/30 h-[40%] rounded-t-sm hover:bg-secondary transition-all cursor-pointer group">
+<div class="bg-secondary h-[80%] rounded-t-sm group-hover:opacity-80"></div>
+</div>
+<div class="w-full bg-secondary-fixed/30 h-[55%] rounded-t-sm hover:bg-secondary transition-all cursor-pointer group">
+<div class="bg-secondary h-[75%] rounded-t-sm group-hover:opacity-80"></div>
+</div>
+<div class="w-full bg-secondary-fixed/30 h-[65%] rounded-t-sm hover:bg-secondary transition-all cursor-pointer group">
+<div class="bg-secondary h-[90%] rounded-t-sm group-hover:opacity-80"></div>
+</div>
+<div class="w-full bg-secondary-fixed/30 h-[45%] rounded-t-sm hover:bg-secondary transition-all cursor-pointer group">
+<div class="bg-secondary h-[60%] rounded-t-sm group-hover:opacity-80"></div>
+</div>
+<div class="w-full bg-secondary-fixed/30 h-[80%] rounded-t-sm hover:bg-secondary transition-all cursor-pointer group">
+<div class="bg-secondary h-[95%] rounded-t-sm group-hover:opacity-80"></div>
+</div>
+<div class="w-full bg-secondary-fixed/30 h-[70%] rounded-t-sm hover:bg-secondary transition-all cursor-pointer group">
+<div class="bg-secondary h-[85%] rounded-t-sm group-hover:opacity-80"></div>
+</div>
+<div class="w-full bg-secondary-fixed/30 h-[60%] rounded-t-sm hover:bg-secondary transition-all cursor-pointer group">
+<div class="bg-secondary h-[70%] rounded-t-sm group-hover:opacity-80"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 text-label-md text-on-surface-variant font-data-mono">
+<span>WK 12</span><span>WK 13</span><span>WK 14</span><span>WK 15</span><span>WK 16</span><span>WK 17</span><span>WK 18</span>
+</div>
+</div>
+<!-- Cost per KM (Square Card) -->
+<div class="md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-headline-sm font-headline-sm">Cost per KM</h3>
+<span class="text-error flex items-center font-bold text-label-md">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                                4.2%
+                            </span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">Global fleet average</p>
+</div>
+<div class="my-6">
+<span class="text-headline-lg font-headline-lg text-primary">$1.42</span>
+<p class="text-body-sm text-on-surface-variant">vs $1.36 last month</p>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-body-sm">
+<span>Fuel</span>
+<span class="font-data-mono">$0.84</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary h-full" style="width: 60%"></div>
+</div>
+<div class="flex justify-between text-body-sm">
+<span>Maintenance</span>
+<span class="font-data-mono">$0.58</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-outline h-full" style="width: 40%"></div>
+</div>
+</div>
+</div>
+<!-- Driver Safety Ranking (Narrow Card) -->
+<div class="md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+<div class="p-6 border-b border-outline-variant bg-surface-container-low">
+<h3 class="text-headline-sm font-headline-sm">Top Safety Rankings</h3>
+</div>
+<div class="flex-1">
+<div class="divide-y divide-outline-variant">
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed font-bold text-label-md">1</div>
+<div>
+<p class="text-label-md font-bold">Marcus Thorne</p>
+<p class="text-body-sm text-on-surface-variant">98.4 Safety Score</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant font-bold text-label-md">2</div>
+<div>
+<p class="text-label-md font-bold">Elena Rodriguez</p>
+<p class="text-body-sm text-on-surface-variant">96.1 Safety Score</p>
+</div>
+</div>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant font-bold text-label-md">3</div>
+<div>
+<p class="text-label-md font-bold">David Chen</p>
+<p class="text-body-sm text-on-surface-variant">95.8 Safety Score</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full py-4 text-center text-label-md font-bold text-secondary border-t border-outline-variant hover:bg-surface-container-high transition-colors">
+                        View Full Leaderboard
+                    </button>
+</div>
+<!-- Custom Report Generation (Horizontal Card) -->
+<div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h3 class="text-headline-sm font-headline-sm mb-6">Custom Report Generator</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant uppercase tracking-wider">Report Category</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 text-body-md focus:ring-2 focus:ring-secondary focus:border-transparent outline-none">
+<option>Operational Efficiency</option>
+<option>Financial Summary</option>
+<option>Fleet Health</option>
+<option>Compliance & Safety</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant uppercase tracking-wider">Start Date</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 text-body-md focus:ring-2 focus:ring-secondary focus:border-transparent outline-none" type="date" value="2023-10-01"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant uppercase tracking-wider">End Date</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 text-body-md focus:ring-2 focus:ring-secondary focus:border-transparent outline-none" type="date" value="2023-10-31"/>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<!-- Report Type 1 -->
+<div class="group p-4 border border-outline-variant rounded-xl hover:border-secondary transition-colors cursor-pointer">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined">health_and_safety</span>
+</div>
+<h4 class="text-label-md font-bold">Fleet Health</h4>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2 bg-surface-container-high group-hover:bg-secondary group-hover:text-white rounded-lg transition-all text-label-md font-bold">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                                Download PDF
+                            </button>
+</div>
+<!-- Report Type 2 -->
+<div class="group p-4 border border-outline-variant rounded-xl hover:border-secondary transition-colors cursor-pointer">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<h4 class="text-label-md font-bold">Financial Summary</h4>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2 bg-surface-container-high group-hover:bg-secondary group-hover:text-white rounded-lg transition-all text-label-md font-bold">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                                Download PDF
+                            </button>
+</div>
+<!-- Report Type 3 -->
+<div class="group p-4 border border-outline-variant rounded-xl hover:border-secondary transition-colors cursor-pointer">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined">speed</span>
+</div>
+<h4 class="text-label-md font-bold">Operational Efficiency</h4>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2 bg-surface-container-high group-hover:bg-secondary group-hover:text-white rounded-lg transition-all text-label-md font-bold">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                                Download PDF
+                            </button>
+</div>
+</div>
+</div>
+<!-- Live Feed / Recent Exports (List Style) -->
+<div class="md:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h3 class="text-headline-sm font-headline-sm">Recent Activity</h3>
+<button class="text-label-md text-secondary font-bold">Export History</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant border-b border-outline-variant">
+<th class="px-6 py-3 text-label-md font-bold uppercase tracking-wider">Report Name</th>
+<th class="px-6 py-3 text-label-md font-bold uppercase tracking-wider">Generated By</th>
+<th class="px-6 py-3 text-label-md font-bold uppercase tracking-wider">Date</th>
+<th class="px-6 py-3 text-label-md font-bold uppercase tracking-wider">Status</th>
+<th class="px-6 py-3 text-label-md font-bold uppercase tracking-wider">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">description</span>
+<span class="text-body-md font-bold">Q3 Financial Audit</span>
+</div>
+</td>
+<td class="px-6 py-4 text-body-md">Sarah Jenkins</td>
+<td class="px-6 py-4 text-body-md font-data-mono">Oct 24, 2023</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-secondary-container/10 text-secondary text-[10px] font-bold uppercase tracking-tighter">Completed</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">description</span>
+<span class="text-body-md font-bold">Driver Safety Monthly</span>
+</div>
+</td>
+<td class="px-6 py-4 text-body-md">Auto-System</td>
+<td class="px-6 py-4 text-body-md font-data-mono">Oct 22, 2023</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-secondary-container/10 text-secondary text-[10px] font-bold uppercase tracking-tighter">Completed</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">description</span>
+<span class="text-body-md font-bold">Fuel Efficiency Matrix</span>
+</div>
+</td>
+<td class="px-6 py-4 text-body-md">Mike Ross</td>
+<td class="px-6 py-4 text-body-md font-data-mono">Oct 21, 2023</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-outline-variant/20 text-on-surface-variant text-[10px] font-bold uppercase tracking-tighter">Processing</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-on-surface-variant opacity-30 cursor-not-allowed"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Footer -->
+<footer class="mt-auto py-8 px-6 border-t border-outline-variant text-center">
+<p class="text-body-sm text-on-surface-variant/60">© 2023 TransitOps Inc. Operational Efficiency & Fleet Management Solutions.</p>
+</footer>
+</main>
+<script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.98)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'scale(1)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>
